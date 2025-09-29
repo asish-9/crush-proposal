@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Her Out</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+    body {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe5e5;
+    }
+    .container {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
+      margin: 20px;
+    }
+    .container.active {
+      display: flex;
+    }
+    .container .tenor-gif-embed {
+      max-width: 200px;
+    }
+    .btn {
+      display: flex;
+      gap: 25px;
+    }
+    .btn a {
+      text-decoration: none;
+      color: #111;
+      background: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+      box-shadow: 0.5rem 1rem 3rem rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- 🎶 Background Music -->
+  <audio autoplay loop hidden>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+    <!-- Replace above link with your MP3 -->
+  </audio>
+
+  <!-- Page 1 -->
+  <div class="container active" id="page1">
+    <div class="tenor-gif-embed" data-postid="22885016" data-share-method="host" data-aspect-ratio="1.04918" data-width="100%">
+      <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a>
+    </div>
+    <h1>hey snigdha Do you love me? 🤗</h1>
+    <p>~asish tera hi hai</p>
+    <div class="btn">
+      <a onclick="goTo('yes')">Yes</a>
+      <a onclick="goTo('page2')">No</a>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="container" id="page2">
+    <div class="tenor-gif-embed" data-postid="22050818" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+      <a href="https://tenor.com/view/mochi-gif-22050818">Mochi Sticker</a>
+    </div>
+    <h1>Soch le ache se! 🙄</h1>
+    <p>Itte jldi nhi mtt bol 🙄</p>
+    <div class="btn">
+      <a onclick="goTo('yes')">Yes</a>
+      <a onclick="goTo('page3')">No</a>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="container" id="page3">
+    <div class="tenor-gif-embed" data-postid="15195810" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+      <a href="https://tenor.com/view/couple-forgive-me-gif-15195810">Forgive Me</a>
+    </div>
+    <h1>Ek aur baar soch le! 😣</h1>
+    <p>Kyu aisa kr rahi hai 😣</p>
+    <div class="btn">
+      <a onclick="goTo('yes')">Yes</a>
+      <a onclick="goTo('page4')">No</a>
+    </div>
+  </div>
+
+  <!-- Page 4 (moving "No") -->
+  <div class="container" id="page4">
+    <div class="tenor-gif-embed" data-postid="15974530976611222074" data-share-method="host" data-aspect-ratio="1.26923" data-width="100%">
+      <a href="https://tenor.com/view/peach-goma-phone-gif-15974530976611222074">Peach Goma</a>
+    </div>
+    <h1>Manja na! Kitna bhav khaegi 😭</h1>
+    <p>Bht glt baat hai 😭</p>
+    <div class="btn">
+      <a onclick="goTo('yes')">Yes</a>
+      <a id="move-random">No</a>
+    </div>
+  </div>
+
+  <!-- Yes Page -->
+  <div class="container" id="yes">
+    <div class="tenor-gif-embed" data-postid="253027946666209433" data-share-method="host" data-aspect-ratio="1.37853" data-width="100%">
+      <a href="https://tenor.com/view/mochi-cat-gif-253027946666209433">Mochi Cat</a>
+    </div>
+    <h1>Hehehehe, I knew it! i love you too 😘</h1>
+  </div>
+
+  <script async src="https://tenor.com/embed.js"></script>
+  <script>
+    function goTo(pageId) {
+      document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    // Moving "No" button
+    const moveRandom = document.querySelector("#move-random");
+    function moveRandomEl(elm) {
+      elm.style.position = "absolute";
+      elm.style.top = Math.floor(Math.random() * 90 + 5) + "%";
+      elm.style.left = Math.floor(Math.random() * 90 + 5) + "%";
+    }
+    moveRandom.addEventListener("mouseenter", function(e) {
+      moveRandomEl(e.target);
+    });
+  </script>
+</body>
+</html>
